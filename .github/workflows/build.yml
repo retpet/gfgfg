@@ -1,0 +1,28 @@
+name: Build mod
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+      - name: Download Forge MDK
+        run: |
+          wget -O mdk.zip https://maven.minecraftforge.net/net/minecraftforge/forge/1.12.2-14.23.5.2860/forge-1.12.2-14.23.5.2860-mdk.zip
+          unzip mdk.zip -d mdk
+          rm -rf mdk/src
+          cp -r src mdk/
+      - name: Build
+        run: |
+          cd mdk
+          chmod +x gradlew
+          ./gradlew build --no-daemon
+        env:
+          JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+      - uses: actions/upload-artifact@v4
+        with:
+          name: watcher-mod
+          path: mdk/build/libs/*.jar
