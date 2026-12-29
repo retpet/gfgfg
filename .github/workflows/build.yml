@@ -1,0 +1,24 @@
+назва: будувати
+увімкнено: [push, workflow_dispatch]
+вакансії:
+  збірка:
+    runs-on: ubuntu-latest
+    кроки:
+      - використовує: actions/checkout@v4
+      - використовує: actions/setup-java@v4
+        з:
+          розподіл: темурину
+          версія Java: '8'
+      - назва: Мод збірки
+        запустити: |
+          curl -fLo mdk.zip https://maven.minecraftforge.net/net/minecraftforge/forge/1.12.2-14.23.5.2860/forge-1.12.2-14.23.5.2860-mdk.zip
+          unzip -q mdk.zip -d mdk
+          rm -rf mdk/src
+          cp -r src mdk/src
+          компакт-диск мдк
+          chmod +x gradlew
+          ./gradlew збірка --no-daemon
+      - використовує: actions/upload-artifact@v4
+        з:
+          ім'я: mapaxe
+          шлях: mdk/build/libs/*.jar
