@@ -1,0 +1,6 @@
+{
+  "jumpscare": {"category": "hostile", "sounds": ["watcher:jumpscare"]},
+  "breath": {"category": "hostile", "sounds": ["watcher:breath"]},
+  "scream": {"category": "hostile", "sounds": ["watcher:scream"]},
+  "wheels": {"category": "hostile", "sounds": ["watcher:wheels"]}
+}
